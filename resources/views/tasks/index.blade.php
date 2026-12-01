@@ -85,4 +85,8 @@
             </div>
         @endforelse
     </div>
+    <div style="margin-top: 24px;">
+        {{ $tasks->onEachSide(1)->links() }}
+    </div>
+
 @endsection

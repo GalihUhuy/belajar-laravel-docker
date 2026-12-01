@@ -19,7 +19,7 @@ class TaskController extends Controller
             $query->where('status', $request->status);
         }
 
-        $tasks = $query->get();
+        $tasks = $query->paginate(5)->withQueryString();
 
         $totalTasks = Task::count();
         $pendingTasks = Task::where('status', 'pending')->count();
