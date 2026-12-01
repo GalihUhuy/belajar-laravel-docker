@@ -56,8 +56,12 @@
                 <h3>{{ $task->title }}</h3>
                 <p>{{ $task->description ?? 'Tidak ada deskripsi.' }}</p>
 
-                <span class="status">
-                    {{ $task->status }}
+                <span class="status status-{{ $task->status }}">
+                    {{ [
+                        "pending" => "Belum Dikerjakan",
+                        "in_progress" => "Sedang Dikerjakan",
+                        "completed" => "Selesai",
+                    ][$task->status] ?? $task->status }}
                 </span>
 
                 @if ($task->due_date)
