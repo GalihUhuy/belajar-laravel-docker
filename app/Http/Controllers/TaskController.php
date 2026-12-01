@@ -7,9 +7,19 @@ use Illuminate\Http\Request;
 
 class TaskController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $tasks = Task::latest()->get();
+        $query = Task::query()->latest();
+
+        if ($request->filled('search')) {
+            $query->where('title', 'like', '%' . $request->search . '%');
+        }
+
+        if (in_array($request->status, ['pending', 'in_progress', 'completed'], true)) {
+            $query->where('status', $request->status);
+        }
+
+        $tasks = $query->get();
 
         $totalTasks = Task::count();
         $pendingTasks = Task::where('status', 'pending')->count();

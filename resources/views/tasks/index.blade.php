@@ -30,6 +30,26 @@
         </div>
     </div>
 
+    <form action="{{ route('tasks.index') }}" method="GET" style="display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px;">
+        <input
+            type="search"
+            name="search"
+            value="{{ request('search') }}"
+            placeholder="Cari berdasarkan judul tugas..."
+            style="flex: 1; min-width: 220px; padding: 12px; border: 1px solid #d1d5db; border-radius: 8px;"
+        >
+
+        <select name="status" style="min-width: 190px; padding: 12px; border: 1px solid #d1d5db; border-radius: 8px;">
+            <option value="">Semua Status</option>
+            <option value="pending" @selected(request('status') === 'pending')>Belum Dikerjakan</option>
+            <option value="in_progress" @selected(request('status') === 'in_progress')>Sedang Dikerjakan</option>
+            <option value="completed" @selected(request('status') === 'completed')>Selesai</option>
+        </select>
+
+        <button type="submit" class="button">Terapkan</button>
+        <a href="{{ route('tasks.index') }}" class="button">Reset</a>
+    </form>
+
     <div class="task-list">
         @forelse ($tasks as $task)
             <div class="card task">
