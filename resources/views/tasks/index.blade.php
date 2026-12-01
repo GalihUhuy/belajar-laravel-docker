@@ -8,6 +8,28 @@
         <p>Kelola semua tugasmu di sini.</p>
     </div>
 
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-bottom: 28px;">
+        <div class="card" style="padding: 22px;">
+            <p style="color: #64748b; margin: 0 0 8px;">Total Tugas</p>
+            <h2 style="font-size: 30px; margin: 0;">{{ $totalTasks }}</h2>
+        </div>
+
+        <div class="card" style="padding: 22px;">
+            <p style="color: #d97706; margin: 0 0 8px;">Belum Dikerjakan</p>
+            <h2 style="font-size: 30px; margin: 0;">{{ $pendingTasks }}</h2>
+        </div>
+
+        <div class="card" style="padding: 22px;">
+            <p style="color: #2563eb; margin: 0 0 8px;">Sedang Dikerjakan</p>
+            <h2 style="font-size: 30px; margin: 0;">{{ $inProgressTasks }}</h2>
+        </div>
+
+        <div class="card" style="padding: 22px;">
+            <p style="color: #16a34a; margin: 0 0 8px;">Selesai</p>
+            <h2 style="font-size: 30px; margin: 0;">{{ $completedTasks }}</h2>
+        </div>
+    </div>
+
     <div class="task-list">
         @forelse ($tasks as $task)
             <div class="card task">

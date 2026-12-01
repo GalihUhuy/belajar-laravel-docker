@@ -11,7 +11,18 @@ class TaskController extends Controller
     {
         $tasks = Task::latest()->get();
 
-        return view('tasks.index', compact('tasks'));
+        $totalTasks = Task::count();
+        $pendingTasks = Task::where('status', 'pending')->count();
+        $inProgressTasks = Task::where('status', 'in_progress')->count();
+        $completedTasks = Task::where('status', 'completed')->count();
+
+        return view('tasks.index', compact(
+            'tasks',
+            'totalTasks',
+            'pendingTasks',
+            'inProgressTasks',
+            'completedTasks'
+        ));
     }
 
     public function create()
