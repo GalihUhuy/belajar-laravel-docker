@@ -110,6 +110,16 @@
                         </p>
                     @endif
 
+                    <div style="margin-top: 15px;">
+                        <a href="{{ route('tasks.edit', $task) }}">Edit</a>
+
+                        <form action="{{ route('tasks.destroy', $task) }}" method="POST" style="display: inline;" onsubmit="return confirm('Yakin ingin menghapus tugas ini?')">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" style="background: #dc2626;">Hapus</button>
+                        </form>
+                    </div>
+
                 </div>
 
             @empty

@@ -34,4 +34,34 @@ class TaskController extends Controller
             ->route('tasks.index')
             ->with('success', 'Tugas berhasil ditambahkan!');
     }
+
+    public function edit(Task $task)
+    {
+        return view('tasks.edit', compact('task'));
+    }
+
+    public function update(Request $request, Task $task)
+    {
+        $validated = $request->validate([
+            'title' => 'required|string|max:255',
+            'description' => 'nullable|string',
+            'status' => 'required|in:pending,in_progress,completed',
+            'due_date' => 'nullable|date',
+        ]);
+
+        $task->update($validated);
+
+        return redirect()
+            ->route('tasks.index')
+            ->with('success', 'Tugas berhasil diperbarui!');
+    }
+
+    public function destroy(Task $task)
+    {
+        $task->delete();
+
+        return redirect()
+            ->route('tasks.index')
+            ->with('success', 'Tugas berhasil dihapus!');
+    }
 }
