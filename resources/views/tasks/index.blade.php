@@ -73,11 +73,19 @@
     <div class="container">
 
         <div class="header">
-            <div>
+            <a href="{{ route('tasks.create') }}">+ Tambah Tugas</a>
+            <div
+<a href="{{ route('tasks.create') }}">
+    + Tambah Tugas
+</a>
                 <h1>TaskFlow</h1>
                 <p>Kelola semua tugasmu di sini.</p>
             </div>
         </div>
+
+        @if (session('success'))
+            <p style="color: green;">{{ session('success') }}</p>
+        @endif
 
         <div class="task-list">
 
