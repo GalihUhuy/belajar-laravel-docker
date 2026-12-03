@@ -46,6 +46,15 @@
             <option value="completed" @selected(request('status') === 'completed')>Selesai</option>
         </select>
 
+        <select name="category_id" style="min-width: 190px; padding: 12px; border: 1px solid #d1d5db; border-radius: 8px;">
+            <option value="">Semua Kategori</option>
+            @foreach ($categories as $category)
+                <option value="{{ $category->id }}" @selected(request("category_id") == $category->id)>
+                    {{ $category->name }}
+                </option>
+            @endforeach
+        </select>
+
         <button type="submit" class="button">Terapkan</button>
         <a href="{{ route('tasks.index') }}" class="button">Reset</a>
     </form>

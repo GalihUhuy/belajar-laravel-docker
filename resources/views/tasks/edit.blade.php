@@ -29,6 +29,16 @@
             <label for="description">Deskripsi</label>
             <textarea id="description" name="description">{{ old('description', $task->description) }}</textarea>
 
+            <label for="category_id">Kategori</label>
+            <select id="category_id" name="category_id">
+                <option value="">Tanpa Kategori</option>
+                @foreach ($categories as $category)
+                    <option value="{{ $category->id }}" @selected(old("category_id", $task->category_id) == $category->id)>
+                        {{ $category->name }}
+                    </option>
+                @endforeach
+            </select>
+
             <label for="status">Status</label>
             <select id="status" name="status">
                 <option value="pending" @selected(old('status', $task->status) === 'pending')>Belum Dikerjakan</option>
