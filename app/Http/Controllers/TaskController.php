@@ -26,6 +26,8 @@ class TaskController extends Controller
 
         $tasks = $query->paginate(5)->withQueryString();
         $categories = Category::orderBy("name")->get();
+        $categoryStats = Category::withCount("tasks")->orderBy("name")->get();
+        $topCategory = $categoryStats->sortByDesc("tasks_count")->first();
 
         $totalTasks = Task::count();
         $pendingTasks = Task::where("status", "pending")->count();
@@ -35,6 +37,8 @@ class TaskController extends Controller
         return view("tasks.index", compact(
             "tasks",
             "categories",
+            "categoryStats",
+            "topCategory",
             "totalTasks",
             "pendingTasks",
             "inProgressTasks",

@@ -30,6 +30,45 @@
         </div>
     </div>
 
+    <div class="card">
+        <h2>Statistik Kategori</h2>
+
+        @if ($topCategory && $topCategory->tasks_count > 0)
+            <p>
+                Kategori paling aktif:
+                <strong>{{ $topCategory->name }}</strong>
+                ({{ $topCategory->tasks_count }} tugas)
+            </p>
+        @else
+            <p>Belum ada tugas yang masuk kategori.</p>
+        @endif
+
+        @forelse ($categoryStats as $category)
+            @php
+                $percentage = $totalTasks > 0
+                    ? round(($category->tasks_count / $totalTasks) * 100)
+                    : 0;
+            @endphp
+
+            <div style="margin-bottom: 18px;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
+                    <strong>{{ $category->name }}</strong>
+                    <span>{{ $category->tasks_count }} tugas ({{ $percentage }}%)</span>
+                </div>
+
+                <div style="height: 10px; background: #e5e7eb; border-radius: 10px; overflow: hidden;">
+                    <div style="width: {{ $percentage }}%; height: 100%; background: #315ee8; border-radius: 10px;"></div>
+                </div>
+            </div>
+        @empty
+            <p>Belum ada kategori. Tambahkan kategori terlebih dahulu.</p>
+        @endforelse
+
+        <a href="{{ route("categories.index") }}" class="button button-secondary">
+            Kelola Kategori
+        </a>
+    </div>
+
     <form action="{{ route('tasks.index') }}" method="GET" style="display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px;">
         <input
             type="search"
