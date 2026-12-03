@@ -103,7 +103,10 @@
     <div class="container">
         <nav class="navbar">
             <a class="brand" href="{{ route('tasks.index') }}">TaskFlow</a>
-            <a class="button" href="{{ route('tasks.create') }}">+ Tambah Tugas</a>
+            <div class="actions">
+                <a class="button button-secondary" href="{{ route('categories.index') }}">Kategori</a>
+                <a class="button" href="{{ route('tasks.create') }}">+ Tambah Tugas</a>
+            </div>
         </nav>
 
         @if (session('success'))
